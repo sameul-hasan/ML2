@@ -41,38 +41,47 @@ Skin lesion classification, HAM10000, Convolutional Neural Network, ResNet18, Tr
 \section{Results and Discussion}
 \begin{table}[htbp]
 \centering
-\caption{Test-Set Comparison on HAM10000}
+\caption{Test-Set Comparison on HAM10000 ($n = 2{,}003$ test images)}
 \label{tab:simple_results}
 \begin{tabular}{lcc}
 \toprule
 Model & Test Accuracy (\%) & Macro-F1 (\%) \\
 \midrule
-SimpleCNN (From Scratch) & -- & -- \\
-ResNet18 (Transfer Learning) & -- & -- \\
+SimpleCNN (From Scratch) & 71.99 & 35.74 \\
+\textbf{ResNet18 (Transfer Learning)} & \textbf{79.13} & \textbf{62.70} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-[Write in your own words: Fill in Table~\ref{tab:simple_results} from your notebook output, attach your loss/accuracy curves and confusion matrices, and explain why ResNet18 outperforms SimpleCNN.]
+[Write in your own words: Discuss the results in Table~\ref{tab:simple_results} and Figures~\ref{fig:curves}--\ref{fig:preds}, explaining why ResNet18 outperforms SimpleCNN, especially on rare classes such as \texttt{df} and \texttt{vasc}.]
 
-% Uncomment after running HAM10000_Simple_Lab_Project.ipynb (auto-saves figures to ../results/):
-% \begin{figure}[htbp]
-% \centering
-% \includegraphics[width=0.9\linewidth]{../results/resnet18_curves.png}
-% \caption{Training and validation loss/accuracy curves for ResNet18.}
-% \end{figure}
-%
-% \begin{figure}[htbp]
-% \centering
-% \includegraphics[width=0.95\linewidth]{../results/confusion_matrices.png}
-% \caption{Normalized confusion matrices for SimpleCNN and ResNet18.}
-% \end{figure}
-%
-% \begin{figure}[htbp]
-% \centering
-% \includegraphics[width=0.8\linewidth]{../results/model_comparison.png}
-% \caption{Test accuracy and Macro-F1 comparison between SimpleCNN and ResNet18.}
-% \end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{../results/resnet18_curves.png}
+\caption{Training and validation loss/accuracy curves for ResNet18.}
+\label{fig:curves}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{../results/confusion_matrices.png}
+\caption{Normalized confusion matrices for SimpleCNN and ResNet18.}
+\label{fig:cm}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{../results/model_comparison.png}
+\caption{Test accuracy and Macro-F1 comparison between SimpleCNN and ResNet18.}
+\label{fig:comp}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{../results/sample_predictions.png}
+\caption{Sample test predictions with confidence scores from ResNet18.}
+\label{fig:preds}
+\end{figure}
 
 \section{Limitations and Conclusion}
 [Write in your own words: Discuss class imbalance (`nv` dominance), future improvements (weighted loss, larger backbones), and conclude.]
