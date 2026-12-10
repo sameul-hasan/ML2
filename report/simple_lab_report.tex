@@ -1,0 +1,61 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{Skin Lesion Classification on HAM10000 Using a Custom CNN and ResNet18 Transfer Learning}
+
+\author{
+\IEEEauthorblockN{Md Sameul Hasan}
+\IEEEauthorblockA{Student ID: 232-35-334\\
+Department of Computer Science and Engineering\\
+Course: Machine Learning Driven Data Analysis II}
+}
+
+\maketitle
+
+\begin{abstract}
+[Write in your own words (120--150 words): Summarize the skin lesion classification problem on HAM10000 (7 classes), the comparison between a 3-layer Custom CNN and pretrained ResNet18, and your test accuracy, Macro-F1, and key findings.]
+\end{abstract}
+
+\begin{IEEEkeywords}
+Skin lesion classification, HAM10000, Convolutional Neural Network, ResNet18, Transfer Learning.
+\end{IEEEkeywords}
+
+\section{Introduction}
+[Write in your own words: Explain why automated skin lesion screening is useful, introduce the 7 HAM10000 classes, and state the goal of comparing a from-scratch CNN against ResNet18 transfer learning.]
+
+\section{Dataset and Preprocessing}
+[Write in your own words: Describe HAM10000 (10,015+ images, 7 classes, class imbalance), lesion-grouped train/val/test splitting to prevent data leakage, resizing to $128 \times 128$, random horizontal/vertical flips, and ImageNet normalization.]
+
+\section{Methodology}
+\subsection{Baseline Model: SimpleCNN}
+[Write in your own words: Describe the 3-block architecture (`Conv2d` $\rightarrow$ `BatchNorm2d` $\rightarrow$ `ReLU` $\rightarrow$ `MaxPool2d`), `AdaptiveAvgPool2d`, `Dropout(0.3)`, and final linear layer.]
+
+\subsection{Transfer Learning Model: ResNet18}
+[Write in your own words: Explain ImageNet pretraining, residual skip connections, and replacing `model.fc` with a 7-class linear head. Mention `CrossEntropyLoss` and `Adam` optimizer.]
+
+\section{Results and Discussion}
+\begin{table}[htbp]
+\centering
+\caption{Test-Set Comparison on HAM10000}
+\label{tab:simple_results}
+\begin{tabular}{lcc}
+\toprule
+Model & Test Accuracy (\%) & Macro-F1 (\%) \\
+\midrule
+SimpleCNN (From Scratch) & -- & -- \\
+ResNet18 (Transfer Learning) & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+[Write in your own words: Fill in Table~\ref{tab:simple_results} from your notebook output, attach your loss/accuracy curves and confusion matrices, and explain why ResNet18 outperforms SimpleCNN.]
+
+\section{Limitations and Conclusion}
+[Write in your own words: Discuss class imbalance (`nv` dominance), future improvements (weighted loss, larger backbones), and conclude.]
+
+\end{document}
