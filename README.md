@@ -50,10 +50,21 @@ Or from local Kaggle files placed in `data/raw/` (`HAM10000_metadata.csv` + `HAM
 .venv/bin/python -m ml.train --model derm_triage_net --loss cb_focal --epochs 20
 ```
 
-### 3. Evaluate (Bootstrap CIs, Calibration, Selective Referral, Slice Analysis)
+### 3. Evaluate & Generate Comparison Plots / LaTeX Tables
 ```bash
 .venv/bin/python -m ml.evaluate --model derm_triage_net --checkpoint artifacts/checkpoints/derm_triage_net_cb_focal_best.pt
+.venv/bin/python -m ml.visualize
 ```
+Or run all 5 experiments (loss ablation + all 4 architectures) end-to-end:
+```bash
+.venv/bin/python scripts/run_all_experiments.py --epochs 20
+```
+
+### 4. Lab Theory, Viva Prep & Course Templates
+- **Lab Theory & 20 Viva Q&As:** `docs/LAB_THEORY_AND_VIVA_GUIDE.md`
+- **Individual Theory Assignment Template:** `docs/THEORY_ASSIGNMENT_TEMPLATE.md`
+- **5-Member Q1 Presentation Outline:** `docs/Q1_PRESENTATION_OUTLINE.md`
+- **IEEE LaTeX Report Skeleton:** `report/main.tex` & `report/references.bib`
 
 ### 4. Run Tests
 ```bash
