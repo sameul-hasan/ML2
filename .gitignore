@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+data/
+artifacts/checkpoints/
+frontend/node_modules/
+frontend/.next/
+.DS_Store
+.pytest_cache/
+*.egg-info/
+build/
+dist/

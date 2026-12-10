@@ -1,0 +1,36 @@
+seed: 42
+image_size: 224
+batch_size: 32
+num_workers: 2
+epochs: 20
+lr: 0.0003
+backbone_lr: 0.0001
+head_lr: 0.0003
+weight_decay: 0.0001
+dropout: 0.3
+mc_dropout_samples: 20
+triage_entropy_threshold: 0.75
+triage_confidence_threshold: 0.70
+
+classes:
+  - code: akiec
+    name: "Actinic keratoses and intraepithelial carcinoma"
+    risk: high_risk
+  - code: bcc
+    name: "Basal cell carcinoma"
+    risk: high_risk
+  - code: bkl
+    name: "Benign keratosis-like lesions"
+    risk: low_risk
+  - code: df
+    name: "Dermatofibroma"
+    risk: low_risk
+  - code: mel
+    name: "Melanoma"
+    risk: high_risk
+  - code: nv
+    name: "Melanocytic nevi"
+    risk: low_risk
+  - code: vasc
+    name: "Vascular lesions"
+    risk: low_risk
