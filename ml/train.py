@@ -17,7 +17,7 @@ from ml.dataset import HAM10000Dataset, get_transforms
 from ml.losses import build_loss
 from ml.models import build_model
 from ml.uncertainty import TemperatureScaler
-from ml.utils import CLASSES, CLASS_TO_IDX, get_device, load_config, seed_everything
+from ml.utils import CLASSES, CLASS_TO_IDX, get_device, load_config, normalize_dx, seed_everything
 
 
 def _compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
@@ -117,7 +117,7 @@ def main() -> None:
     # Class counts for Class-Balanced Focal Loss
     counts = np.zeros(len(CLASSES), dtype=np.int64)
     for dx in train_df["dx"]:
-        counts[CLASS_TO_IDX[str(dx).strip().lower()]] += 1
+        counts[CLASS_TO_IDX[normalize_dx(str(dx))]] += 1
 
     model = build_model(
         model_name=args.model,

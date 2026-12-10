@@ -14,7 +14,7 @@ from PIL import Image
 import torch
 from torch.utils.data import Dataset
 
-from ml.utils import CLASS_TO_IDX
+from ml.utils import CLASS_TO_IDX, normalize_dx
 
 LOCALIZATIONS: list[str] = [
     "abdomen",
@@ -147,7 +147,7 @@ class HAM10000Dataset(Dataset):
             sex=row.get("sex", None),
             localization=row.get("localization", None),
         )
-        label = CLASS_TO_IDX[str(row["dx"]).strip().lower()]
+        label = CLASS_TO_IDX[normalize_dx(str(row["dx"]))]
 
         return {
             "image": image_tensor,

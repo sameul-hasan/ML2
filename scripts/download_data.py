@@ -88,7 +88,17 @@ def prepare_hf(raw_dir: Path) -> pd.DataFrame:
     for idx, row in enumerate(tqdm(full_ds, desc="Saving HAM10000 images")):
         image_id = str(row.get("image_id") or f"ISIC_{idx:07d}")
         lesion_id = str(row.get("lesion_id") or f"HAM_{idx:07d}")
-        dx = str(row.get("dx") or row.get("label") or "").lower().strip()
+        dx_raw = str(row.get("dx") or row.get("label") or "").lower().strip()
+        dx_map = {
+            "actinic_keratoses": "akiec",
+            "basal_cell_carcinoma": "bcc",
+            "benign_keratosis-like_lesions": "bkl",
+            "dermatofibroma": "df",
+            "melanoma": "mel",
+            "melanocytic_nevi": "nv",
+            "vascular_lesions": "vasc",
+        }
+        dx = dx_map.get(dx_raw, dx_raw)
         age = row.get("age", None)
         sex = str(row.get("sex") or "unknown").lower().strip()
         localization = str(row.get("localization") or "unknown").lower().strip()

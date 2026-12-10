@@ -12,8 +12,29 @@ import torch
 import yaml
 
 CLASSES: list[str] = ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"]
+DX_ALIASES: dict[str, str] = {
+    "akiec": "akiec",
+    "actinic_keratoses": "akiec",
+    "bcc": "bcc",
+    "basal_cell_carcinoma": "bcc",
+    "bkl": "bkl",
+    "benign_keratosis-like_lesions": "bkl",
+    "df": "df",
+    "dermatofibroma": "df",
+    "mel": "mel",
+    "melanoma": "mel",
+    "nv": "nv",
+    "melanocytic_nevi": "nv",
+    "vasc": "vasc",
+    "vascular_lesions": "vasc",
+}
 CLASS_TO_IDX: dict[str, int] = {c: i for i, c in enumerate(CLASSES)}
 IDX_TO_CLASS: dict[int, str] = {i: c for i, c in enumerate(CLASSES)}
+
+
+def normalize_dx(dx: str) -> str:
+    key = str(dx).strip().lower()
+    return DX_ALIASES.get(key, key)
 
 CLASS_INFO: dict[str, dict[str, str]] = {
     "akiec": {

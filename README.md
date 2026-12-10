@@ -58,7 +58,9 @@ Or run all 5 experiments (loss ablation + all 4 architectures) end-to-end:
 .venv/bin/python scripts/run_all_experiments.py --epochs 20
 ```
 
-### 4. Lab Theory, Viva Prep & Course Templates
+### 4. Notebooks, Lab Theory & Course Templates
+- **EDA Notebook:** `notebooks/01_eda_and_analysis.ipynb`
+- **Complete Training & Evaluation Notebook:** `notebooks/02_complete_training_and_evaluation.ipynb`
 - **Lab Theory & 20 Viva Q&As:** `docs/LAB_THEORY_AND_VIVA_GUIDE.md`
 - **Individual Theory Assignment Template:** `docs/THEORY_ASSIGNMENT_TEMPLATE.md`
 - **5-Member Q1 Presentation Outline:** `docs/Q1_PRESENTATION_OUTLINE.md`
