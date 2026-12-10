@@ -13,10 +13,8 @@ A research-grade deep learning system for **7-class dermatoscopic skin lesion cl
 5. **Explainable AI (XAI):** **Grad-CAM++** lesion localization overlays and quantitative **Insertion/Deletion AUC** faithfulness evaluation.
 6. **Full-Stack Clinical Demo:** FastAPI PyTorch inference backend + Next.js interactive triage dashboard (Phase 2).
 
-## Suggested 3-Member Group Division
-- **Member 1 (Data, EDA & Baselines):** Dataset download/splitting (`scripts/download_data.py`), exploratory analysis, `custom_cnn` & `densenet121` baselines, and loss-function ablations.
-- **Member 2 (Proposed Model, Uncertainty & XAI):** `DermTriageNet` gated multimodal fusion, `swin_tiny` comparison, MC Dropout + Temperature Scaling calibration (`ml/uncertainty.py`), and Grad-CAM++ faithfulness (`ml/explainability.py`).
-- **Member 3 (Evaluation, Web App & Report):** Subpopulation slice & bootstrap evaluation (`ml/evaluate.py`), FastAPI + Next.js clinical triage demo, and LaTeX paper/report assembly.
+## Author
+- **Md Sameul Hasan** (Student ID: `232-35-334`) — Solo Implementation
 
 ## Setup (Apple Silicon MPS / macOS)
 

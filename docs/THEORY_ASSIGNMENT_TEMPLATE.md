@@ -1,8 +1,10 @@
 # Theory Assignment (Individual) — Summary Report Template
 
+**Author:** Md Sameul Hasan | **Student ID:** `232-35-334`
+
 > **Course Rules Reminder:**
 > - **Plagiarism & AI-Generated Content:** Must be **below 20%**. Write every section in your own words after reading the actual paper.
-> - **File Naming Format:** `your_full_id_section` (Example: `123_40A.pdf` or `123_40A.docx`).
+> - **File Naming Format:** `232-35-334_<section>` (e.g., `232-35-334_40A.pdf`).
 > - **Requirement:** Summarize **one published journal or conference paper** based on Deep Learning.
 
 ---
