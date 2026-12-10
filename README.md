@@ -59,3 +59,15 @@ Or from local Kaggle files placed in `data/raw/` (`HAM10000_metadata.csv` + `HAM
 ```bash
 .venv/bin/pytest -v
 ```
+
+### 5. Run the Full-Stack Clinical Triage Web App
+Start the FastAPI PyTorch inference backend:
+```bash
+.venv/bin/uvicorn backend.main:app --reload --port 8000
+```
+In a second terminal, start the Next.js clinical triage dashboard:
+```bash
+cd frontend && npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to upload dermatoscopic images, inspect Grad-CAM++ overlays, and view calibrated uncertainty & model benchmarks.
+
